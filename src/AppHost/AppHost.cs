@@ -672,7 +672,7 @@ if (!useKeycloak)
 var api = builder.AddProject<Projects.ElGuerre_Tendero_Api>("api")
     // Without this, WaitFor(api) waits forever: the API exposes /health, but
     // Aspire only treats as "healthy" what is declared here. The worker sat
-    // blocked on "Waiting" with 81 unprocessed outbox messages.
+    // blocked on "Waiting" with 0 of 115 outbox messages processed.
     .WithHttpHealthCheck("/health")
     .WithReference(database).WaitFor(database)
     .WithEnvironment("ConnectionStrings__elasticsearch", elasticsearchEndpoint)
@@ -1124,7 +1124,7 @@ if (observability)
 // The worker does NOT wait for the API: it does not depend on it. That was there
 // to tidy the dashboard, and the invented dependency left it blocked on
 // "Waiting" with the outbox undrained. A declared dependency that does not exist
-// is a deadlock waiting its turn.
+// holds its project back, and forever if what it waits for never reports healthy.
 
 // ONE GROUP IN DOCKER DESKTOP, instead of eight loose containers.
 //
