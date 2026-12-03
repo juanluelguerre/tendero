@@ -14,7 +14,7 @@ namespace ElGuerre.Tendero.Architecture.Tests;
 ///   creates the indexes while the host starts, threw against a node still booting,
 ///   and the process died without a retry. The API had the same omission a day
 ///   later, one resource to the left: healthy, and its first search refused.
-/// - A dependency that does not exist deadlocks. The worker was given
+/// - A dependency that does not exist blocks. The worker was given
 ///   <c>WaitFor(api)</c> to tidy the dashboard; it never talks to the API, and it
 ///   sat in Waiting with the outbox undrained.
 ///
